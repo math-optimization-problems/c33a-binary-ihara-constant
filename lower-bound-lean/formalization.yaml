@@ -1,0 +1,135 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Lower Bound C_33a >= 3323069989462289682259517650700861430/9299181903665826809883001447119432389 on the Binary Ihara Constant"
+  description: >-
+    Lean 4.36.0 and Mathlib v4.36.0 formalization proving A(2) >=
+    3323069989462289682259517650700861430/9299181903665826809883001447119432389
+    (approximately 0.357350788906742815) for the binary Ihara constant C_33a by
+    extending the binary tower framework of spiderduckpig/binary-ihara from
+    degree 8 to degree 9 with a periodic 40-group binary cut of period 118 and
+    shift 78 (t = 984/2281), a 57-slot double-letter frame, a 37-slot side
+    frame, and six precision-9 raw relation templates.
+  authors:
+    - "G. Du"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "G. Du"
+
+classification:
+  arxiv:
+    - "math.NT"
+    - "math.AG"
+  msc2020:
+    - "11G20"
+    - "14G15"
+    - "14H30"
+
+sources:
+  - title: "Optimization Problems: Constant 33a (Binary Ihara constant A(2))"
+    contributors:
+      - name: "Damek Davis"
+        role: "maintainer"
+      - name: "Paata Ivanisvili"
+        role: "maintainer"
+      - name: "Terence Tao"
+        role: "maintainer"
+    id: "https://teorth.github.io/optimizationproblems/constants/33a.html"
+    type: "other"
+    location: "https://github.com/teorth/optimizationproblems/blob/main/constants/33a.md"
+    relationship: "background"
+    note: >-
+      Public problem table defining C_33a = A(2) and tracking recorded lower
+      and upper bounds.
+  - title: "Binary Ihara constant formalization (degree 8)"
+    authors:
+      - "Brian Yu"
+    id: "https://github.com/spiderduckpig/binary-ihara/tree/7e4ddc8ab6fab79b7819471c993e946e16a5ea4d"
+    type: "other"
+    location: "https://github.com/spiderduckpig/binary-ihara/tree/7e4ddc8ab6fab79b7819471c993e946e16a5ea4d"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      Adapts the Apache-2.0 binary tower, function field, and degree-3
+      criterion libraries from commit 7e4ddc8ab6fab79b7819471c993e946e16a5ea4d
+      to Lean 4.36.0 and extends UnitDistance.Ihara from degree 8 to degree 9.
+
+  - title: "SawinTotallyRealTowers (valuation and ramification library)"
+    authors:
+      - "Naganori Yamaguchi"
+    id: "https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4"
+    type: "other"
+    location: "https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4"
+    relationship: "adapts"
+    author_endorsement: "not-contacted"
+    note: >-
+      67 Apache-2.0 valuation and ramification modules retained under
+      UnitDistance/Upstream/Yamaguchi/ (ported via spiderduckpig/binary-ihara
+      and updated for Lean 4.36.0; see NOTICE).
+
+status:
+  scope: >-
+    Formal proof of BinaryIhara.lower_bound on Mathlib v4.36.0 using standard
+    axioms [propext, Classical.choice, Quot.sound], with zero sorry in
+    Solution.lean and one Comparator placeholder sorry in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "BinaryIhara.lower_bound"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+      prompting_notes: >-
+        Prepared with AI assistance for Lean 4.36.0 porting, degree-nine cut
+        table generation, dual-frame pairing proofs, and precision-nine memo
+        verification over the pruned 858-module library closure (860 files including Challenge and Solution).
+
+related_formalizations:
+  - id: "https://github.com/spiderduckpig/binary-ihara/tree/7e4ddc8ab6fab79b7819471c993e946e16a5ea4d"
+    relationship: "builds-on"
+    note: >-
+      Pruned upstream Lean formalization (858-module library closure (860 files including Challenge and Solution) retained under
+      Apache-2.0; unused Eight/ modules removed).
+
+fidelity:
+  divergences: >-
+    Proves a lower bound on the binary Ihara constant A(2) = limsup_g N(g)/g
+    along unbounded genera via the normalized affine-chart cover definition in
+    Challenge.lean; does not establish an upper bound or exact value.
+
+review:
+  status: "unreviewed"
+  notes: >-
+    Unreviewed Lean 4.36.0 formalization.
+
+alignment:
+  namespace: "BinaryIhara"
+  statements:
+    - source: "teorth/optimizationproblems constant 33a (Binary Ihara constant A(2) lower bound)"
+      lean: "BinaryIhara.lower_bound"
+      module: "Solution"
+      status: "proved"
+      note: >-
+        Proves 3323069989462289682259517650700861430/9299181903665826809883001447119432389
+        <= Curve.ihara via a degree-9 binary tower cut (period 118, shift 78),
+        57-slot double frame, and 37-slot side frame.
+
+acknowledgements: >-
+  Derived from spiderduckpig/binary-ihara (Apache-2.0, commit
+  7e4ddc8ab6fab79b7819471c993e946e16a5ea4d) and Naganori Yamaguchi's
+  SawinTotallyRealTowers (Apache-2.0, commit
+  3a455e1aa9140dbbe7b7d68f508392a69c86d0f4), and built on Lean 4.36.0 and
+  Mathlib v4.36.0 (see NOTICE).

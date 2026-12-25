@@ -1,0 +1,23 @@
+Binary Ihara Constant A(2) Lower Bound (C_33a)
+Copyright (c) 2026 G. Du (degree-9 extension and Lean 4.36.0 modifications).
+Licensed under the Apache License, Version 2.0 (see ../LICENSE).
+
+1. Upstream Binary Ihara Base (`spiderduckpig/binary-ihara`, Apache-2.0)
+   Repository: https://github.com/spiderduckpig/binary-ihara/tree/7e4ddc8ab6fab79b7819471c993e946e16a5ea4d
+   Upstream notice reproduced in substance:
+   - Algebraic development by Brian Yu (`spiderduckpig`) and contributors, under Apache-2.0.
+   - Modules under `UnitDistance/BinaryTower`, `UnitDistance/MixedTower`, `GroupAugmentation`,
+     and `UnitDistance/Upstream/Yamaguchi` originate from
+     https://github.com/spiderduckpig/planar-unit-distances-1048048/tree/8c5d817589d5ce0c64b8577347da6f4b0590650c.
+
+2. Upstream Valuation and Ramification Library (`UnitDistance/Upstream/Yamaguchi`, 67 modules)
+   Author: Naganori Yamaguchi (`SawinTotallyRealTowers`), Apache License, Version 2.0.
+   Repository: https://github.com/n-yamaguchi-0729/SawinTotallyRealTowers/tree/3a455e1aa9140dbbe7b7d68f508392a69c86d0f4
+   Modified by G. Du (2026) for Lean 4.36.0 / Mathlib v4.36.0; original copyright and
+   relocation notices are retained in each source file header (Apache-2.0 §4(b), §4(d)).
+
+3. Earlier Upstream Attribution (via `spiderduckpig/binary-ihara` NOTICE)
+   Eric Naslund's unit-distance development (`enaslund/unit-distance-bound-0.0427`,
+   commit `b43f0c5bfd7a3276597c6a47ad99b9e5b8d3d21f`, `lean/NOTICE`), September 2026.
+
+No upstream author has been contacted regarding this repository or endorses its modifications.

@@ -1,0 +1,14 @@
+module
+
+public import UnitDistance.Ihara.Nine.Raw.Index
+import UnitDistance.Ihara.Nine.Raw.Verify00e2
+
+@[expose] public section
+
+namespace UnitDistance.Ihara.Nine.Raw
+open UnitDistance.Ihara.Nine.Identities.Fast
+
+theorem node040_q2_ok : node040_q2.every (Entry.check memo.get) = true := by
+  decide +kernel
+
+end UnitDistance.Ihara.Nine.Raw
